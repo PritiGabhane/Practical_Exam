@@ -1,0 +1,264 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="style.css">
+</link>
+</head>
+<body>
+<table>
+<tr>
+<td>
+<p>
+<center><font color="purple" size="10">7. Pointer</font></center></br>
+<h1>Pointer:</h1></br>
+In simple words, a pointer is an address. It is a derived data type that stores the memory address. A pointer can also be used to refer another pointer, function. A pointer can be incremented/ decremented, i.e., to point to the next/ previous memory location.</br>
+<h4>Program:</h4></br>
+#include <stdio.h></br>
+int main()</br>
+{</br>
+int *p; </br>
+printf("\n%d",*p);</br>
+return 0;</br>
+}</br>
+<h4>Output:</h4></br>
+
+timeout: the monitored command dumped core</br>
+sh: line 1: 95298 Segmentation fault      timeout 10s main</br>
+
+<h1>Reference:</h1></br>
+a reference is a value that enables a program to indirectly access a particular datum, such as a variable's value or a record, in the computer's memory or in some other storage device. The reference is said to refer to the datum, and accessing the datum is called dereferencing the reference.</br>
+<h4>Program:</h4></br>
+
+#include <stdio.h></br>
+void swap(int *n1, int *n2);</br>
+
+int main()</br>
+{</br>
+    int num1 = 5, num2 = 10;</br>
+
+    // address of num1 and num2 is passed</br>
+    swap( &num1, &num2);</br>
+
+    printf("num1 = %d\n", num1);</br>
+    printf("num2 = %d", num2);</br>
+    return 0;</br>
+}</br>
+
+void swap(int* n1, int* n2)</br>
+{</br>
+    int temp;</br>
+    temp = *n1;</br></br>
+    *n1 = *n2;</br>
+    *n2 = temp;</br>
+}</br>
+<h4>Output:</h4></br>
+
+num1 = 10</br>
+num2 = 5</br>
+
+<h1>Doube Pointer:</h1></br>
+A pointer is used to store the address of variables. So, when we define a pointer to pointer, the first pointer is used to store the address of the second pointer. Thus it is known as double pointers.</br>
+<h4>Program:</h4></br>
+int main()</br>
+ {</br>
+   int v = 76;</br>
+   int *p1;</br>
+   int **p2;</br>
+   p1 = &v;</br>
+   p2 = &p1;</br>
+   printf("Value of v = %d\n", v);</br>
+   printf("Value of v using single pointer = %d\n", *p1 );</br>
+   printf("Value of v using double pointer = %d\n", **p2);</br>
+   return 0;</br>
+}</br>
+<h4>Output:</h4></br>
+Value of v = 76</br>
+Value of v using single pointer = 76</br>
+Value of v using double pointer = 76</br>
+
+<h1>Pointer to Structure:</h1></br>
+We have already learned that a pointer is a variable which points to the address of another variable of any data type like int , char , float etc. Similarly, we can have a pointer to structures, where a pointer variable can point to the address of a structure variable.</br>
+<h4>Program:</h4></br>
+#include <stdlib.h></br>
+struct person </br>
+{</br>
+   int age;</br>
+   float weight;</br>
+   char name[30];</br>
+};</br>
+
+int main()</br>
+{</br>
+   struct person  *personPtr, person1; </br>
+   int i, n;</br>
+
+   printf("Enter the number of persons: ");</br>
+   scanf("%d", &n);</br>
+
+   // allocating memory for n numbers of struct person</br>
+   ptr = (struct person*) malloc(n * sizeof(struct person));</br>
+
+   for(i = 0; i < n; ++i)</br>
+   {</br>
+       printf("Enter first name and age respectively: ");</br>
+
+       // To access members of 1st struct person,</br>
+       // ptr->name and ptr->age is used</br>
+
+       // To access members of 2nd struct person,</br>
+       // (ptr+1)->name and (ptr+1)->age is used</br>
+       scanf("%s %d", (ptr+i)->name, &(ptr+i)->age);</br>
+   }</br>
+
+   printf("Displaying Information:\n");</br>
+   for(i = 0; i < n; ++i)</br>
+       printf("Name: %s\tAge: %d\n", (ptr+i)->name, (ptr+i)->age);</br>
+
+   return 0;</br>
+}</br>
+When you run the program, the output will be:</br>
+
+Enter the number of persons:  2</br>
+Enter first name and age respectively:  Harry 24</br>
+Enter first name and age respectively:  Gary 32</br>
+Displaying Information:</br>
+Name: Harry	Age: 24</br>
+Name: Gary	Age: 32</br>
+In the above example, </br>
+
+<h1>Pointers to Function:</h1></br>
+A function pointer can point to a specific function when it is assigned the name of that function. int sum(int, int); int (*s)(int, int); s = sum; Here s is a pointer to a function sum . Now sum can be called using function pointer s along with providing the required argument values.</br>
+<h4>Program:</h4></br>
+#include <stdio.h></br>
+
+int* larger(int*, int*);</br>
+
+void main()</br>
+{</br>
+    int a = 15;</br>
+    int b = 92;</br>
+    int *p;</br>
+    p = larger(&a, &b);</br>
+    printf("%d is larger",*p);</br>
+}</br>
+
+int* larger(int *x, int *y)</br>
+{</br>
+    if(*x > *y)</br>
+        return x;</br>
+    else</br>
+        return y;</br>
+}</br>
+<h4>Output:</h4></br>
+92 is larger</br>
+
+<h1>Function Returning Pointer:</h1></br>
+Returning a Pointer from a Function in C. We have already seen a function can return data of types int , float, char etc. Similarly, a function can return a pointer to data. The syntax of a function returning a pointer is as follows.</br>
+<h4>Program:</h4></br.
+#include<stdio.h></br>
+int *return_pointer(int *, int); // this function returns a pointer of type int</br>
+ 
+int main()</br>
+{</br>
+    int i, *ptr;</br>
+    int arr[] = {11, 22, 33, 44, 55};</br>
+    i = 4;</br>
+ 
+    printf("Address of arr = %u\n", arr);</br>
+ 
+    ptr = return_pointer(arr, i);</br>
+ 
+    printf("\nAfter incrementing arr by 4 \n\n");</br>
+ 
+    printf("Address of ptr = %u\n\n" , ptr);</br>
+    printf("Value at %u is %d\n", ptr, *ptr);</br>
+ 
+    // signal to operating system program ran fine</br>
+    return 0;</br>
+}</br>
+int *return_pointer(int *p, int n)</br>
+{</br>
+    p = p + n;</br>
+    return p;</br>
+}</br>
+<h4> Output:</h4>
+Address of arr = 2686736</br>
+ 
+After incrementing arr by 4</br>
+ 
+Address of ptr = 2686752</br>
+ 
+Value at 2686752 is 55</br>
+
+<h1>Passing by Pointer:</h1></br>
+When we pass a pointer as an argument instead of a variable then the address of the variable is passed instead of the value. So any change made by the function using the pointer is permanently made at the address of passed variable. This technique is known as call by reference in C.</br>
+
+#include <stdio.h></br>
+void swapnum(int *num1, int *num2)</br>
+{</br>
+   int tempnum;</br>
+
+   tempnum = *num1;</br>
+   *num1 = *num2;</br>
+   *num2 = tempnum;</br>
+}</br>
+int main( )</br>
+{</br>
+   int v1 = 11, v2 = 77 ;</br>
+   printf("Before swapping:");</br>
+   printf("\nValue of v1 is: %d", v1);</br>
+   printf("\nValue of v2 is: %d", v2);</br>
+
+   /*calling swap function*/</br>
+   swapnum( &v1, &v2 );</br>
+
+   printf("\nAfter swapping:");</br>
+   printf("\nValue of v1 is: %d", v1);</br>
+   printf("\nValue of v2 is: %d", v2)</br>
+}</br>
+Output:</br>
+
+Before swapping:</br>
+Value of v1 is: 11</br>
+Value of v2 is: 77</br>
+After swapping:</br>
+Value of v1 is: 77</br>
+Value of v2 is: 11</br></br>
+
+<h1>Passing by reference:</h1></br>
+Pass-by-reference means to pass the reference of an argument in the calling function to the corresponding formal parameter of the called function. The called function can modify the value of the argument by using its reference passed in.
+<h4>Program:</h4></br>
+#include <stdio.h></br>
+
+void swapnum(int &i, int &j) </br>
+{</br>
+  int temp = i;</br>
+  i = j;</br>
+  j = temp;</br>
+}</br>
+
+int main(void)</br>
+ {</br>
+  int a = 10;</br>
+  int b = 20;</br>
+
+  swapnum(a, b);</br>
+  printf("A is %d and B is %d\n", a, b);</br>
+  return 0;</br>
+}</br>
+<h4>Output:</h4></br>
+A is 20 and B is 10</br>
+
+
+<h1>Difference In Pointer & Reference Variable</h1></br>
+<center><img src="Images/Difference In Pointer & Reference Variable.jpg"
+height="600"
+width="600">
+</center>
+
+
+</td>
+</tr>
+</table>
+</p>
+</body>
+</html>

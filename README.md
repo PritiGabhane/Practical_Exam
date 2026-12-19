@@ -1,1 +1,2 @@
-# Practical_Exam
+# C-Notes
+Static web design project

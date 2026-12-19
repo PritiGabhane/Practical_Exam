@@ -1,0 +1,370 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="style.css">
+</link>
+</head>
+<body>
+<html>
+<head>
+</head>
+<body>
+<table>
+<tr>
+<td>
+<p>
+<center><font size="10" color="purple"> 3.Statements in C</font></center>
+<font size="6" color="green">Conditional Statement-</font></br>
+In a 'C' program are executed sequentially. This happens when there is no condition around
+the statements. 
+If you put some condition for a block of statements the flow of execution might change based 
+on the result evaluated by the condition. This process is referred to as decision making in 'C.' 
+The decision-making statements are also called as control statements.</br></br>
+<font size="5" color="red">If statement</font></br>
+It is one of the powerful conditional statement. If statement is responsible for 
+modifying the flow of execution of a program. If statement is always used with a condition.
+ The condition is evaluated first before 
+executing any statement inside the body of If. The syntax for if statement is as follows:
+
+ if (condition) </br>
+     instruction; </br>
+The condition evaluates to either true or false. True is always a non-zero value, and false 
+is a value that contains zero. Instructions can be a single instruction or a code block enclosed 
+by curly braces { }.</br>
+
+Following program illustrates the use of if construct in 'C' programming:</br>
+
+#include<stdio.h></br>
+int main()</br>
+{</br>
+	int num1=1;</br>
+	int num2=2;</br>
+	if(num1<num2)		//test-condition</br>
+	{</br>
+		printf("num1 is smaller than num2");</br>
+	}</br>
+	return 0;</br>
+}</br>
+Output:</br>
+
+num1 is smaller than num2</br></br>
+<font size="5" color="red">If-Else Statement</font></br>
+The if-else is statement is an extended version of If. The general form of if-else is as follows:</br>
+
+if (test-expression)</br>
+{</br>
+    True block of statements</br>
+}</br>
+Else</br>
+{</br>
+    False block of statements</br>
+}</br>
+Statements;</br>
+n this type of a construct, if the value of test-expression is true, then the true block of statements will be executed. If the value 
+of test-expression if false, then the false block of statements will be executed. In any case, after the execution, the control will be automatically transferred to the statements appearing outside the block of If.</br>
+
+Following programs illustrate the use of the if-else construct:</br>
+
+We will initialize a variable with some value and write a program to determine if the value is less than ten or greater than ten.
+
+Let's start.v
+
+#include<stdio.h></br>
+int main()</br>
+{</br>
+	int num=19;</br>
+	if(num<10)</br>
+	{</br>
+		printf("The value is less than 10");</br>
+	}</br>
+	else</br>
+	{</br>
+		printf("The value is greater than 10");</br>
+	}</br>
+	return 0;</br>
+}</br>
+Output:</br>
+
+The value is greater than 10</br></br>
+<font size="5" color="red">Nested If-else Statements</font></br>
+When a series of decision is required, nested if-else is used. Nesting means using one 
+if-else construct within another one.</br>
+
+Let's write a program to illustrate the use of nested if-else.</br>
+
+#include<stdio.h></br>
+int main()</br>
+{</br>
+	int num=1;</br>
+	if(num<10)</br>
+	{</br>
+		if(num==1)</br>
+		{</br>
+			printf("The value is:%d\n",num);</br>
+		}</br>
+		else</br>
+		{</br>
+			printf("The value is greater than 1");</br>
+		}</br>
+	}</br>
+	else</br>
+	{</br>
+		printf("The value is greater than 10");</br>
+	}</br>
+	return 0;</br>
+}</br>
+Output:</br>
+
+The value is:1</br></br>
+<font size="5" color="red">if...else Ladder</font></br>
+The if...else statement executes two different codes depending upon whether the test expression 
+is true or false. Sometimes, a choice has to be made from more than 2 possibilities.</br>
+
+The if...else ladder allows you to check between multiple test expressions and execute
+ different statements.</br>
+
+
+Example :  if...else Ladder</br>
+
+
+#include <stdio.h></br>
+int main() </br>
+{</br>
+    int number1, number2;</br>
+    printf("Enter two integers: ");</br>
+    scanf("%d %d", &number1, &number2);</br>
+
+    //checks if the two integers are equal.</br>
+    if(number1 == number2) {</br>
+        printf("Result: %d = %d",number1,number2);</br>
+    }</br>
+
+    //checks if number1 is greater than number2.</br>
+    else if (number1 > number2) {</br>
+        printf("Result: %d > %d", number1, number2);</br>
+    }</br>
+
+    //checks if both test expressions are false</br>
+    else {</br>
+        printf("Result: %d < %d",number1, number2);</br>
+    }</br>
+
+    return 0;</br>
+}</br>
+Output</br>
+
+Enter two integers: 12</br>
+23</br>
+Result: 12 < 23</br></23></br>
+
+
+<font size="6" color="Green">Looping Statements-</font></br></br>
+In looping, a program executes the sequence of statements many times until the stated condition
+becomes false. A loop consists of two parts, a body of a loop and a control statement. The control
+statement is a combination of some conditions that direct the body of the loop to execute until the
+specified condition becomes false.</br></br>
+<font size="6" color="red">Types of Loops</font></br>
+Depending upon the position of a control statement in a program, a loop is classified into two types:</br></br>
+
+<font size="5" color="purple">1. Entry controlled loop-</font>
+In an entry controlled loop, a condition is checked before executing the body of a loop. It is also
+called as a pre-checking loop.</br></br>
+
+<font size="5" color="purple">2. Exit controlled loop-</font>
+In an exit controlled loop, a condition is checked after executing the body of a loop. It is also called
+as a post-checking loop.</br></br>
+<font size="5" color="red">While Loop</font></br>
+A while loop is the most straightforward looping structure. The basic format of while loop is as
+follows:</br>
+
+while (condition) </br>
+{</br>
+statements;</br>
+}</br>
+
+It is an entry-controlled loop. In while loop, a condition is evaluated before processing a body of the
+loop. If a condition is true then and only then the body of a loop is executed. After the body of a loop
+is executed then control again goes back at the beginning, and the condition is checked if it is true,
+the same process is executed until the condition becomes false. Once the condition becomes false,
+the control goes out of the loop.</br>
+
+After exiting the loop, the control goes to the statements which are immediately after the loop. The
+body of a loop can contain more than one statement. If it contains only one statement, then the
+curly braces are not compulsory. It is a good practice though to use the curly braces even we have a
+single statement in the body.</br>
+
+In while loop, if the condition is not true, then the body of a loop will not be executed, not even
+once. It is different in do while loop which we will see shortly.</br>
+
+Following program illustrates a while loop:</br>
+
+#include&lt;stdio.h&gt;</br>
+#include&lt;conio.h&gt;</br>
+int main()</br>
+{</br>
+int num=1; //initializing the variable</br>
+while(num&lt;=10) //while loop with condition</br>
+{</br>
+printf(&quot;%d\n&quot;,num);</br>
+num++; //incrementing operation</br>
+}</br>
+return 0;</br>
+}</br>
+Output:</br>
+1</br>
+2</br>
+3</br>
+4</br>
+5</br>
+6</br>
+7</br>
+8</br>
+9</br>
+10</br>
+The above program illustrates the use of while loop. In the above program, we have printed series of
+numbers from 1 to 10 using a while loop.</br></hr></br>
+
+<font size="5" color="red">Do-While loop</font></br>
+A do-while loop is similar to the while loop except that the condition is always executed after the
+body of a loop. It is also called an exit-controlled loop.</br>
+
+The basic format of while loop is as follows:</br>
+
+do {</br>
+statements</br>
+} while (expression);</br>
+As we saw in a while loop, the body is executed if and only if the condition is true. In some cases, we
+have to execute a body of the loop at least once even if the condition is false. This type of operation
+can be achieved by using a do-while loop.</br>
+
+In the do-while loop, the body of a loop is always executed at least once. After the body is executed,
+then it checks the condition. If the condition is true, then it will again execute the body of a loop
+otherwise control is transferred out of the loop.</br>
+
+Similar to the while loop, once the control goes out of the loop the statements which are
+immediately after the loop is executed.</br>
+
+The critical difference between the while and do-while loop is that in while loop the while is written
+at the beginning. In do-while loop, the while condition is written at the end and terminates with a
+semi-colon (;)</br>
+
+The following program illustrates the working of a do-while loop:</br>
+
+We are going to print a table of number 2 using do while loop.</br>
+
+#include&lt;stdio.h&gt;</br>
+#include&lt;conio.h&gt;</br>
+int main()</br>
+{</br>
+int num=1; //initializing the variable</br>
+do //do-while loop</br>
+
+{</br>
+printf(&quot;%d\n&quot;,2*num);</br>
+num++; //incrementing operation</br>
+}while(num&lt;=10);</br>
+return 0;</br>
+}</br>
+Output:</br>
+2</br>
+4</br>
+6</br>
+8</br>
+10</br>
+12</br>
+14</br>
+16</br>
+18</br>
+20</br>
+In the above example, we have printed multiplication table of 2 using a do-while loop. Let&#39;s see how
+the program was able to print the series.</br></hr></br>
+<font size="5" color="red">For loop</font></br>
+A for loop is a more efficient loop structure in &#39;C&#39; programming. The general structure of for loop is
+as follows:</br>
+
+for (initial value; condition; incrementation or decrementation )</br>
+{</br>
+statements;</br>
+}</br>
+The initial value of the for loop is performed only once.</br>
+The condition is a Boolean expression that tests and compares the counter to a fixed value after
+each iteration, stopping the for loop when false is returned.</br>
+The incrementation/decrementation increases (or decreases) the counter by a set value.</br>
+Following program illustrates the use of a simple for loop:</br>
+
+#include&lt;stdio.h&gt;</br>
+#include&lt;conio.h&gt;</br>
+int main()</br>
+{</br>
+int number;</br>
+for(number=1;number&lt;=10;number++) //for loop to print 1-10 numbers</br>
+{</br>
+printf(&quot;%d\n&quot;,number); //to print the number</br>
+}</br>
+return 0;</br>
+}</br>
+Output:</br>
+
+1</br>
+
+2</br>
+3</br>
+4</br>
+5</br>
+6</br>
+7</br>
+8</br>
+9</br>
+10</br>
+The above program prints the number series from 1-10 using for loop.</br></br>
+<font size="5" color="red">Break Statement</font></br>
+The break statement is used mainly in in the switch statement. It is also useful for immediately
+stopping a loop.</br>
+
+We consider the following program which introduces a break to exit a while loop:</br>
+
+#include &lt;stdio.h&gt;</br>
+int main() {</br>
+int num = 5;</br>
+while (num &gt; 0) {</br>
+if (num == 3)</br>
+
+break;</br>
+printf(&quot;%d\n&quot;, num);</br>
+num--;</br>
+}}</br>
+Output:</br>
+
+5</br>
+4</br></br>
+<font size="5" color="red">Continue Statement</font></br>
+When you want to skip to the next iteration but remain in the loop, you should use the continue
+statement.</br>
+
+For example:</br>
+
+#include &lt;stdio.h&gt;</br>
+int main() {</br>
+int nb = 7;</br>
+while (nb &gt; 0) {</br>
+nb--;</br>
+if (nb == 5)</br>
+continue;</br>
+printf(&quot;%d\n&quot;, nb);</br>
+}}</br>
+Output:</br>
+
+6</br>
+4</br>
+3</br>
+</hr>
+2</br>
+1</br>
+So, the value 5 is skipped.</br>
+</table>
+</tr>
+</td>
+</p>
+</body>
+</html>
+</body>
+</html>

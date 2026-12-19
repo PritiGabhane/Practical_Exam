@@ -1,0 +1,356 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="style.css">
+</link>
+</head>
+<body>
+<table>
+<tr>
+<td>
+<p>
+<center><font color="purple" size="10">5. Array & String</font></center></br>
+<h1>Array</h1></br>
+Arrays a kind of data structure that can store a fixed-size sequential collection of
+ elements of the same type. An array is used to store a collection of data, but it is 
+often more useful to think of an array as a collection of variables of the same type.</br>
+
+Instead of declaring individual variables, such as number0, number1, ..., and number99,
+ you declare one array variable such as numbers and use numbers[0], numbers[1], and ...,
+ numbers[99] to represent individual variables. A specific element in an array is accessed by an index.</br>
+
+All arrays consist of contiguous memory locations. The lowest address corresponds to the
+ first element and the highest address to the last element.</br>
+
+<h4>1.Single Dimensional Array :</h4></br>
+Single or One Dimensional array is used to represent and store data in a linear form.
+Array having only one subscript variable is called One-Dimensional array
+It is also called as Single Dimensional Array or Linear Array</br>
+<b><u>Syntax :</u></b></br>
+<data-type> <array_name> [size];</br>
+<b><u>Example of Single Dimensional Array :</b></u></br>
+int iarr[3]   = {2, 3, 4};</br>
+char carr[20] = "c4learn" ;</br>
+float farr[3] = {12.5,13.5,14.5} ;</br>
+<b><u>Program:</b></u></br>
+#include<stdio.h></br>
+int main() </br>{
+  int values[5];</br>
+
+  printf("Enter 5 integers: ");</br>
+
+  // taking input and storing it in an array</br>
+  for(int i = 0; i < 5; ++i)</br> {</br>
+     scanf("%d", &values[i]);</br>
+  }</br>
+
+  printf("Displaying integers: ");</br>
+
+  // printing elements of an array</br>
+  for(int i = 0; i < 5; ++i) </br>{</br>
+     printf("%d\n", values[i]);</br>
+  }</br>
+  return 0;</br>
+}</br>
+<b><u>Output</b></u></br>
+
+Enter 5 integers:</br>
+ 1</br>
+-3</br>
+34</br>
+0</br>
+3</br>
+Displaying integers: </br>
+1</br>
+-3</br>
+34</br>
+0</br>
+3</br>
+
+<h4>2. Multi Dimensional Array :</h4></br>
+Array having more than one subscript variable is called Multi-Dimensional array.</br>
+Multi Dimensional Array is also called as Matrix.</br>
+<b><u>Syntax :</u></b></br>
+<data-type> <array_name> [row_subscript][column-subscript];</br>
+<b><u>Example : Two Dimensional Array</b></u></br>
+int a[3][3] = { 1,2,3</br>
+                5,6,7</br>
+                8,9,0 };</br>
+<b><u>Program:</u></b></br>
+
+#include <stdio.h></br>
+
+const int CITY = 2;</br>
+
+const int WEEK = 7;</br>
+
+int main()</br>
+
+{</br>
+
+  int temperature[CITY][WEEK];</br>
+
+
+  // Using nested loop to store values in a 2d array</br>
+
+  for (int i = 0; i < CITY; ++i)</br>
+
+  {</br>
+
+    for (int j = 0; j < WEEK; ++j)</br>
+
+    {</br>
+
+      printf("City %d, Day %d: ", i + 1, j + 1);</br>
+
+      scanf("%d", &temperature[i][j]);</br>
+
+    }</br>
+
+  }</br>
+
+  printf("\nDisplaying values: \n\n");</br>
+
+
+  // Using nested loop to display vlues of a 2d array</br>
+
+  for (int i = 0; i < CITY; ++i)</br>
+
+  {</br>
+
+    for (int j = 0; j < WEEK; ++j)</br>
+
+    {</br>
+
+      printf("City %d, Day %d = %d\n", i + 1, j + 1, temperature[i][j]);</br>
+
+    }
+  }</br>
+
+  return 0;</br>
+
+}</br>
+
+<b><u>Output:</u></b></br>
+
+City 1, Day 1: 33</br>
+
+City 1, Day 2: 34</br>
+
+City 1, Day 3: 35</br>
+
+City 1, Day 4: 33</br>
+
+City 1, Day 5: 32</br>
+
+City 1, Day 6: 31</br>
+
+City 1, Day 7: 30</br>
+
+City 2, Day 1: 23</br>
+
+City 2, Day 2: 22</br>
+
+City 2, Day 3: 21</br>
+
+City 2, Day 4: 24</br>
+
+City 2, Day 5: 22</br>
+
+City 2, Day 6: 25</br>
+
+City 2, Day 7: 26</br>
+
+
+Displaying values: </br>
+
+
+City 1, Day 1 = 33</br>
+
+City 1, Day 2 = 34</br>
+
+City 1, Day 3 = 35</br>
+
+City 1, Day 4 = 33</br>
+
+City 1, Day 5 = 32</br>
+
+City 1, Day 6 = 31</br>
+
+City 1, Day 7 = 30</br>
+
+City 2, Day 1 = 23</br>
+
+City 2, Day 2 = 22</br>
+
+City 2, Day 3 = 21</br>
+
+City 2, Day 4 = 24</br>
+
+City 2, Day 5 = 22</br>
+
+City 2, Day 6 = 25</br>
+
+City 2, Day 7 = 26</br>
+
+<h1>String</h1></br>
+<h4>What is a String?</h4?></br>
+A string is nothing but a collection of characters in a linear sequence. 'C' always treats a string a single data even though it contains whitespaces. A single character is defined using single quote representation. A string is represented using double quote marks.</br>
+<b><u>Program:</b></u></br>
+#include <stdio.h></br>
+int main()</br> {</br>
+char name[10];</br>
+int age;</br>
+printf("Enter your first name and age: \n");</br>
+scanf("%s %d", name, &age); </br>
+printf("You entered: %s %d",name,&age);</br>
+<b><u>Output:</b></u></br>
+
+Enter your first name and age:</br>
+John_Smith 48</br>
+
+<h4>Functions of String-</h4></br>
+<h3>1) C strlen()</h3></br>
+The strlen() function calculates the length of a given string.</br>
+
+The strlen() function takes a string as an argument and returns its length. The returned value is of type long int.</br>
+
+It is defined in the <string.h> header file.</br>
+<b><u>Program:</b></u></br>
+#include <stdio.h></br>
+#include <string.h></br>
+int main()</br>
+{</br>
+    char a[20]="Program";</br>
+    char b[20]={'P','r','o','g','r','a','m','\0'};</br>
+
+    printf("Length of string a = %ld \n",strlen(a));</br>
+    printf("Length of string b = %ld \n",strlen(b));</br>
+
+    return 0;</br>
+}</br>
+
+<b><u>Output:</b></u></br>
+
+
+Length of string a = 7</br>
+Length of string b = 7</br>
+
+
+<h3>2) C strcat()</h3></br>
+The function strcat() concatenates two strings.</br>
+
+In C programming, strcat() concatenates (joins) two strings.</br>
+
+The strcat() function is defined in <string.h> header file.</br>
+
+C strcat() Prototype</br>
+char *strcat(char *dest, const char *src)</br>
+It takes two arguments, i.e, two strings or character arrays, and stores the resultant concatenated string in the first string specified in the argument.</br>
+
+
+The pointer to the resultant string is passed as a return value.</br>
+
+#include <stdio.h></br>
+#include <string.h></br>
+<b><u>Program:</b></u></br>
+int main()</br>
+{</br>
+    char str1[] = "This is ", str2[] = "programiz.com";</br>
+
+    //concatenates str1 and str2 and resultant string is stored in str1.</br>
+    strcat(str1,str2);</br>
+
+    puts(str1);    </br>
+    puts(str2); </br>
+
+    return 0;</br>
+}</br>
+<b><u>Output:</b></u></br>
+
+This is programiz.com</br>
+programiz.com</br>
+
+<h3>3) C strcmp()-</h3></br>
+The strcmp() function compares two strings and returns 0 if both strings are identical.</br>
+
+C strcmp() Prototype</br>
+int strcmp (const char* str1, const char* str2);</br>
+The strcmp() function takes two strings and returns an integer.</br>
+
+The strcmp() compares two strings character by character.</br>
+
+If the first character of two strings is equal, the next character of two strings are compared. This continues until the corresponding characters of two strings are different or a null character '\0' is reached.</br>
+
+It is defined in the string.h header file.</br>
+<b><u>Program:</u></b></br>
+#include <stdio.h></br>
+#include <string.h></br>
+
+int main()</br>
+{</br>
+    char str1[] = "abcd", str2[] = "abCd", str3[] = "abcd";</br>
+    int result;</br>
+
+    // comparing strings str1 and str2</br>
+    result = strcmp(str1, str2);</br></br></br>
+    printf("strcmp(str1, str2) = %d\n", result);</br></br>
+
+    // comparing strings str1 and str3</br>
+    result = strcmp(str1, str3);</br>
+    printf("strcmp(str1, str3) = %d\n", result);</br>
+
+    return 0;</br>
+}</br>
+
+<b><u>Output:</b></u></br>
+
+strcmp(str1, str2) = 32</br>
+strcmp(str1, str3) = 0</br>
+
+<h3>4)C strcpy()</h3></br>
+The strcpy() function copies the string to the another character array.</br>
+
+strcpy() Function prototype</br>
+char* strcpy(char* destination, const char* source);</br>
+The strcpy() function copies the string pointed by source (including the null character) to the character array destination.</br>
+
+The function also returns the copied array.</br>
+
+The strcpy() function is defined in the string.h header file.</br>
+
+<b><u>Program:</u></b></br>
+#include <stdio.h></br>
+#include <string.h></br>
+
+int main()</br>
+{</br>
+    char str1[10]= "awesome";</br>
+    char str2[10];</br>
+    char str3[10];</br>
+
+    strcpy(str2, str1);</br>
+    strcpy(str3, "well");</br>
+    puts(str2);</br>
+    puts(str3);</br>
+
+    return 0;</br>
+}</br>
+
+<b><u>Output:</u></b></br>
+
+awesome</br>
+well</br>
+
+<h3>Another Functions Of String:</h3></br>
+<center><img src="Images\string function.JPG"
+height="500"
+width="600">
+</center>
+
+
+</p>
+</td>
+</tr>
+</table>
+</body>
+</html>

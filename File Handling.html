@@ -1,0 +1,143 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="style.css">
+</link>
+</head>
+<body>
+<table>
+<tr>
+<td>
+<p>
+<center><font color="purple" size="10">8. File Handling</font></center></br>
+File Handling in C Language. A file represents a sequence of bytes on the disk 
+where a group of related data is stored. File is created for permanent storage 
+of data. It is a readymade structure. In C language, we
+ use a structure pointer of file type to declare a file.</br>
+<h1>Types of Files:</h1></br>
+When dealing with files, there are two types of files you should know about:</br>
+<h3>1. Text files:</h3></br>
+Text files are the normal .txt files. You can easily create text
+ files using any simple text editors such as Notepad.</br>
+When you open those files, you'll see all the contents within 
+the file as plain text. You can easily edit or delete the contents.</br>
+They take minimum effort to maintain, are easily readable, 
+and provide the least security and takes bigger storage space.</br>
+<h3>2. Binary files</h3></br>
+Binary files are mostly the .bin files in your computer.</br>
+Instead of storing data in plain text, they store it in the 
+binary form (0's and 1's).</br>
+They can hold a higher amount of data, are not readable easily,
+ and provides better security than text files.</br>
+
+<h1>Operations on Files:</h1></br>
+So far the operations using C program are done on a prompt / terminal 
+which is not stored anywhere. But in the software industry, most of the
+ programs are written to store the information fetched from the program. 
+One such way is to store the fetched information in a file. Different 
+operations that can be performed on a file are:</br>
+
+1.Creating a new file</br>
+2.Opening an existing file</br>
+3.Closing a file</br>
+4.Reading from and writing information to a file</br>
+
+<h3>How to Create a File:</h3></br>
+Whenever you want to work with a file, the first step is to create a file. 
+A file is nothing but space in a memory where data is stored.</br>
+
+<h4><u>syntax:</h4></u></br>
+
+FILE *fp;</br>
+
+fp = fopen ("file_name", "mode");</br>
+
+
+fopen is a standard function which is used to open a file.</br>
+
+
+*If the file is not present on the system, then it is created and then opened.</br>
+
+*If a file is already present on the system, then it is directly opened using 
+this function.</br>
+<h4><u>Example:</h4></u></br>
+
+#include <stdio.h>
+int main() {
+FILE *fp;
+fp  = fopen ("data.txt", "w");
+}
+<h4><u>Output:</h4></u></br>
+File is created in the same folder where you have saved your code.
+<center><img src="Images\Create_File.webp"
+height="400"
+width="400">
+</center></br>
+
+<h3>How to Close a file:</h3></br>
+One should always close a file whenever the operations on file are over.
+ It means the contents and links to the file are terminated. This prevents 
+accidental damage to the file.</br>
+
+'C' provides the fclose function to perform file closing operation. 
+<h4><u>syntax:</h4></u> </br>
+fclose (file_pointer);</br>
+<h4><u>Example:</h4></u></br>
+
+FILE *fp;</br>
+fp  = fopen ("data.txt", "r");</br>
+fclose (fp);</br></hr>
+The fclose function takes a file pointer as an argument.
+ The file associated with the file pointer is then closed 
+with the help of fclose function. It returns 0 if close was successful 
+and EOF (end of file) if there is an error has occurred while file closing.</br>
+<h3>File Read and Write with getc and putc:</h3>c
+These are the simplest file operations. Getc stands for get character, 
+and putc stands for put character. These two functions are used to handle 
+only a single character at a time.</br>
+
+Following program demonstrates the file handling functions in 'C' programming:</br>
+
+#include <stdio.h></br>
+int main()</br> {</br>
+        FILE * fp;</br>
+        char c;</br>
+        printf("File Handling\n");</br>
+        //open a file</br>
+        fp = fopen("demo.txt", "w");</br>
+        //writing operation</br>
+        while ((c = getchar()) != EOF) </br>
+	{</br>
+            putc(c, fp);</br>
+        }</br>
+        //close file</br>
+        fclose(fp);</br>
+        printf("Data Entered:\n");</br>
+        //reading</br>
+        fp = fopen("demo.txt", "r");</br>
+        while ((c = getc(fp)) != EOF)</br> {</br>
+            printf("%c", c);</br>
+        }</br>
+        fclose(fp);</br>
+        return 0;</br>
+    }</br>
+<h4><u>Output:</h4></u></br>
+<center><img src="Images\Ctrl+Z.webp"
+height="400"
+width="400">
+</center></br>
+
+
+<h1>Functions of File Handling:</h1></br>
+<center><img src="Images\file-handling-functions.png"
+height="400"
+width="600">
+</center></br>
+
+
+
+</td>
+</tr>
+</table>
+</p>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="style.css">
+</link>
+</head>
+<body>
+<table>
+<tr>
+<td>
+<p>
+<center><font color="purple" size="10">4. Function</font></center>
+                         A function is a block of statements that performs a specific task. Suppose you are building an application in C language and in one of your program, you need to perform a same task more thanonce. In such case you have two options :</br>
+
+a) Use the same set of statements every time you want to perform the task</br>
+b) Create a function to perform that task, and just call it every time you need to perform that task.</br>
+
+Using option (b) is a good practice and a good programmer always uses functions while writing codes in C.</br>
+
+<h1>Types of functions-</h1></br>
+1) Predefined standard library functions :</br> such as puts(), gets(), printf(), scanf() etc , These are thefunctions which already have a definition in header files (.h files like stdio.h), so we just call them whenever there is a need to use them.</br>
+
+2) User Defined functions : </br>The functions that we create in a program are known as user defined functions.</br>
+
+In this guide, we will learn how to create user defined functions and how to use them in C
+Programming</br>
+
+Why we need functions in C</br>
+<h1>Functions are used because of following reasons :</h1></br>
+a) To improve the readability of code.</br>
+b) Improves the reusability of the code, same function can be used in any program rather than writing the same code from scratch.</br>
+c) Debugging of the code would be easier if you use functions, as errors are easy to be traced.</br>
+d) Reduces the size of the code, duplicate set of statements are replaced by function calls.</br>
+
+<h1>Syntax of a function-</h1></br>
+return_type function_name (argument list)</br>
+{</br>
+Set of statements : Block of code</br>
+}</br>
+<h4>return_type:</h4> </br>Return type can be of any data type such as int, double, char, void, short etc. Don't worry you will understand these terms better once you go through the examples below.</br>
+
+<h4>function_name:</h4></br> It can be anything, however it is advised to have a meaningful name for the
+functions so that it would be easy to understand the purpose of function just by seeing it's name.</br>
+
+<h4>argument list: </h4></br>Argument list contains variables names along with their data types. These arguments are kind of inputs for the function. For example, A function which is used to add two  integer variables, will be having two integer argument.</br>
+
+<h4>Block of code:</h4></br> Set of C statements, which will be executed whenever a call will be made to the function.</br>
+Type of User-defined Functions in C</br>
+There can be 4 different types of user-defined functions, they are:</br>
+<ol type="1">
+<li><h4>Function with no arguments and no return value-</h4></li></br>
+Function with no argument means the called function does not receive any data from calling function and Function with no return value means calling function does not receive any data from the called function. So there is no data transfer between calling and called function.
+#include<stdio.h></br>
+
+void greatNum();       // function declaration</br>
+
+int main()</br>
+{</br>
+    greatNum();        // function call</br>
+    return 0;</br>
+}</br>
+
+void greatNum()        // function definition</br>
+{</br>
+    int i, j;</br>
+    printf("Enter 2 numbers that you want to compare...");</br>
+    scanf("%d%d", &i, &j);</br>
+    if(i > j) </br>
+   {</br>
+        printf("The greater number is: %d", i);</br>
+    }</br>
+    else {</br>
+        printf("The greater number is: %d", j);</br>
+    }</br>
+}</br>
+<li><h4>Function with no arguments and a return value-<h4></li></br>
+As said earlier function with no arguments means called function does not receive any data from calling function and function with one return value means one result will be sent back to the caller from the function.</br>
+#include<stdio.h></br>
+
+int greatNum();       // function declaration</br>
+
+int main()</br>
+{</br>
+    int result;</br>
+    result = greatNum();        // function call</br>
+    printf("The greater number is: %d", result);</br>
+    return 0;</br>
+}</br>
+
+int greatNum()        // function definition</br>
+{</br>
+    int i, j, greaterNum;</br>
+    printf("Enter 2 numbers that you want to compare...");</br>
+    scanf("%d%d", &i, &j);</br>
+    if(i > j)</br> {</br>
+        greaterNum = i;</br>
+    }</br>
+    else {</br>
+        greaterNum = j;</br>
+    }</br>
+    // returning the result</br>
+    return greaterNum;</br>
+}</br>
+<li><h4>Function with arguments and no return value-</h4></li></br>
+Here function will accept data from the calling function as there are arguments, however, since there is no return type nothing will be returned to the calling program. So it's a one-way type communication.</br>
+#include<stdio.h></br>
+
+void greatNum(int a, int b);       // function declaration</br>
+
+int main()</br>
+{</br>
+    int i, j;</br>
+    printf("Enter 2 numbers that you want to compare...");</br>
+    scanf("%d%d", &i, &j);</br>
+    greatNum(i, j);        // function call</br>
+    return 0;</br>
+}</br>
+
+void greatNum(int x, int y)        // function definition</br>
+{</br>
+    if(x > y) {</br>
+        printf("The greater number is: %d", x);</br>
+    }</br>
+    else {</br>
+        printf("The greater number is: %d", y);</br>
+    }</br>
+}</br>
+
+<li><h4>Function with arguments and a return value</h4></li></br>
+Function with arguments and one return value means both the calling function and called function will receive data from each other. It's like a dual communication.</br>
+#include<stdio.h></br>
+
+int greatNum(int a, int b);       // function declaration</br>
+
+int main()</br>
+{</br>
+    int i, j, result;</br>
+    printf("Enter 2 numbers that you want to compare...");</br>
+    scanf("%d%d", &i, &j);</br>
+    result = greatNum(i, j); // function call</br>
+    printf("The greater number is: %d", result);</br>
+    return 0;</br>
+}</br>
+
+int greatNum(int x, int y)        // function definition</br>
+{</br>
+    if(x > y) {</br>
+        return x;</br>
+    }</br>
+    else {</br>
+        return y;</br>
+    }</br>
+}</br>
+<h1>RECURSION-</h1></br>
+Recursion is possible in any language that implements reentrant functions.
+ That is, any language that allows a function to be called while it is already 
+executing that function.</br>
+
+Recursion comes in a few varieties. The most common form is Direct Recursion, which is where a
+ function calls itself within the function's body. </br>
+For example:</br>
+
+void print_to(int n)</br>
+ {</br>
+  if (n == 0)</br> {</br>
+    return;</br>
+  }</br>
+  print_to(n - 1);</br>
+  printf("%d\n", n);</br>
+}</br>
+<u>OUTPUT-</u>
+
+1</br>
+2</br>
+3</br>
+4</br>
+5</br>
+6</br>
+7</br>
+8</br>
+9</br>
+10</br>
+<h1>Call by Value</h1></br>
+Call By Value: In this parameter passing method, values of actual parameters are 
+copied to function's formal parameters and the two types of parameters are stored in 
+different memory locations. So any changes made inside functions are not reflected in 
+actual parameters of caller.</br>
+#include <stdio.h> </br>
+  
+// Function Prototype </br>
+void swapx(int x, int y); </br>
+  
+// Main function </br>
+int main() </br>
+{ </br>
+    int a = 10, b = 20;</br> 
+  
+    // Pass by Values </br>
+    swapx(a, b); </br>
+  
+    printf("a=%d b=%d\n", a, b); </br>
+  
+    return 0; </br>
+} </br>
+Output:</br>
+x=20 y=10</br>
+a=10 b=20</br>
+<h1>Call by eference</h1></br>
+Call by Reference: Both the actual and formal parameters refer to same locations, 
+so any changes made inside the function are actually reflected in actual parameters of caller.</br>
+
+#include <stdio.h></br>
+
+ 
+/* function declaration */</br>
+
+void swap(int *x, int *y);</br>
+
+ 
+int main () </br>
+{</br>
+
+
+   /* local variable definition */</br>
+
+   int a = 100;</br>
+
+   int b = 200;</br>
+
+ 
+   printf("Before swap, value of a : %d\n", a );</br>
+
+   printf("Before swap, value of b : %d\n", b );</br>
+
+   swap(&a, &b);</br>
+
+ 
+   printf("After swap, value of a : %d\n", a );</br>
+
+   printf("After swap, value of b : %d\n", b );</br>
+
+ 
+   return 0;</br>
+
+}</br>
+
+OUTPUT-</br>
+
+Before swap, value of a :100</br>
+
+Before swap, value of b :200</br>
+
+After swap, value of a :200</br>
+
+After swap, value of b :100</br>
+
+<h1>Difference in Call by Value & Call by Reference</h1></br>
+<center><img src="Images\Differ in Call by value and refer.jpg"
+height="400"
+width="800">
+</center>
+</p>
+</td>
+</tr>		
+</table>
+</body>
+</html>
